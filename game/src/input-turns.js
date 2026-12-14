@@ -18,7 +18,7 @@ TB.newGame = function(seed, mapIndex, keepHeroes){
 TB.endTurn = function(state){
   TB.enemyPhase(state);
   if(TB.checkEnd(state)!=='play') return;
-  TB.raiseTide(state); state.round++;
+  TB.raiseTide(state); state.round++; if(TB.tollBell)TB.tollBell(state);
   if(TB.announceWeather)TB.announceWeather(state);
   for(const h of state.units.filter(u=>u.side==='hero')){h.acted=false;h.moved=false;h.vanished=false;h.taunting=false;
     h.cd=h.cd.map(c=>Math.max(0,c-1));}

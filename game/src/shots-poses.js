@@ -70,10 +70,11 @@ TB.applyShotPose = function(state, pose){
   state.selected=heroes[2]; state.skillSlot=1;
   const target=foes[1];
   state.forecast=TB.forecast(state,state.selected,target,1);
-  state.floaters=[{x:target.x,y:target.y,text:'-19',color:'#ffd23f',big:true},
+  const wraith=foes[3]; wraith.x=9; wraith.y=2; wraith.wraith=true; wraith.risen=true; wraith.name=wraith.name+' Wraith';
+  state.floaters=[{x:wraith.x,y:wraith.y,text:'RINGS BACK!',color:'#c8f4ff',big:true,dx:-70,dy:-26},{x:target.x,y:target.y,text:'-23 CRIT',color:'#ffd23f',big:true},
     {x:heroes[4].x,y:heroes[4].y,text:'🌊 -6',color:'#7fd4ff',big:true}];
   state.bursts=[{x:target.x,y:target.y,kind:'signature'},{x:heroes[4].x,y:heroes[4].y,kind:'splash'}];
-  state.log=['🔔 The bell tolls — tide rises to band 1!',
+  state.log=['🔔 The bell rings a drowned foe BACK as a wraith — kill from ▲3 to silence!',
     'Tide Mage Whirlpool → '+target.name+' -19, splash drags the pack in',
     '⚠ Orange tiles flood next round — climb or drown.'];
 };

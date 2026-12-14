@@ -38,6 +38,7 @@ TB.drawBoard = function(ctx, state){
       ctx.fillStyle='#ff3b30';ctx.font='bold 15px sans-serif';ctx.fillText('🎯',c.cx+12,c.cy-18);
     }
   }
+  TB.drawWaveWall(ctx,state);
   for(const b of state.bursts) TB.drawBurst(ctx,b);
   for(const u of state.units.filter(u=>u.hp>0)) TB.drawUnit(ctx,state,u);
   for(const f of state.floaters){const c=TB.tileCenter(f.x,f.y);
@@ -70,7 +71,8 @@ TB.drawUnit = function(ctx, state, u){
   ctx.strokeStyle=state.selected===u?'#ffd23f':u.side==='hero'?'#ffffff':'#ff5147';
   ctx.lineWidth=state.selected===u?5:3;ctx.stroke();
   if(u.vanished) ctx.globalAlpha=0.55;
-  TB.drawSprite(ctx,u,c.cx,c.cy-6,1.3);
+  if(u.wraith){ctx.globalAlpha=0.75;ctx.font='30px sans-serif';ctx.fillText('👻',c.cx-15,c.cy-34);ctx.globalAlpha=1;}
+  TB.drawSprite(ctx,u,c.cx,c.cy-6,1.55);
   ctx.globalAlpha=1;
   if(u.shield>0){ctx.beginPath();ctx.arc(c.cx,c.cy-2,31,0,7);
     ctx.strokeStyle='rgba(127,212,255,0.9)';ctx.lineWidth=3;ctx.stroke();
@@ -84,4 +86,24 @@ TB.drawUnit = function(ctx, state, u){
   ctx.fillText(u.hp+'/'+u.maxHp,c.cx,c.cy+40);ctx.textAlign='left';
   if(u.acted){ctx.fillStyle='rgba(0,0,0,0.4)';ctx.beginPath();ctx.arc(c.cx,c.cy-2,27,0,7);ctx.fill();
     ctx.fillStyle='#fff';ctx.font='bold 20px sans-serif';ctx.fillText('✓',c.cx-7,c.cy+5);}
+};
+
+TB.drawWaveWall = function(ctx, state){ // the sea as a WALL, not a tint:
+  // a curling crest rides the flooded/warning boundary, foam + spray
+  const {x:ox,y:oy,tile}=TB.BOARD; let topRow=99;
+  for(const t of state.tiles) if(TB.isFlooded(state,t)) topRow=Math.min(topRow,t.y);
+  if(topRow>8) return;
+  const wy=oy+topRow*tile;
+  const grd=ctx.createLinearGradient(0,wy-46,0,wy+tile*2);
+  grd.addColorStop(0,'rgba(127,212,255,0.0)');grd.addColorStop(0.45,'rgba(30,120,200,0.55)');
+  grd.addColorStop(1,'rgba(10,60,120,0.25)');
+  ctx.fillStyle=grd;ctx.fillRect(ox,wy-46,tile*11,tile*2+46);
+  ctx.beginPath(); // curling crest
+  for(let i=0;i<=44;i++){const x=ox+i*(tile*11/44);
+    const y=wy-18-Math.sin(i*0.85)*13-Math.sin(i*0.31)*7;
+    i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+  ctx.strokeStyle='rgba(230,250,255,0.95)';ctx.lineWidth=7;ctx.stroke();
+  ctx.strokeStyle='rgba(127,212,255,0.8)';ctx.lineWidth=3;ctx.stroke();
+  for(let i=0;i<46;i++){const x=ox+((i*97)%(tile*11)),y=wy-24-((i*53)%44);
+    ctx.beginPath();ctx.arc(x,y,2+(i%4),0,7);ctx.fillStyle='rgba(220,245,255,0.85)';ctx.fill();}
 };

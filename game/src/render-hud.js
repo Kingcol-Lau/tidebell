@@ -5,9 +5,9 @@ TB.drawHud = function(ctx, state){
   ctx.fillStyle='#ffd23f';ctx.font='bold 34px Georgia,serif';
   ctx.fillText('🔔 TIDEBELL',24,42);
   ctx.fillStyle='#fff';ctx.font='bold 19px sans-serif';
-  ctx.fillText('the sea takes one elevation band every round — fight uphill or drown',300,40);
+  ctx.fillText('the sea takes a band each round — and the bell rings the drowned back!',300,40);
   ctx.fillStyle='#9fd8ff';ctx.font='bold 16px sans-serif';
-  ctx.fillText('6 heroes · 18 skills · 30 foes · 15 combos · 12 weathers · 24 relics · 36 events · boss×3',300,64);
+  ctx.fillText('6 heroes · 18 skills · 30 foes + 30 wraiths · 15 combos · 12 weathers · 24 relics · 36 events · boss×3',300,64);
   // turn order ribbon
   ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.fillText('TURN ORDER →',24,92);
   TB.turnOrder(state).slice(0,14).forEach((u,i)=>{
@@ -24,7 +24,7 @@ TB.drawHud = function(ctx, state){
   ctx.fillStyle='#7fd4ff';ctx.font='bold 22px sans-serif';
   ctx.fillText('🌊 TIDE band '+state.tide+'  → next: '+(state.tide+1),px+16,150);
   ctx.font='15px sans-serif';ctx.fillStyle='#ffb37f';
-  ctx.fillText('orange tiles flood next round · flooded = -6 HP, slow',px+16,174);
+  ctx.fillText('low kills RING BACK as wraiths — kill ▲3+ to silence',px+16,174);
   for(let i=0;i<=4;i++){ctx.fillStyle=i<=state.tide?'#1e6fb8':i===state.tide+1?'#ff9500':'#33566e';
     ctx.fillRect(px+16+i*70,186,62,22);ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';
     ctx.fillText('▲'+i,px+38+i*70,202);}
