@@ -7,7 +7,7 @@ TB.drawHud = function(ctx, state){
   ctx.fillStyle='#fff';ctx.font='bold 19px sans-serif';
   ctx.fillText('the sea takes one elevation band every round — fight uphill or drown',300,40);
   ctx.fillStyle='#9fd8ff';ctx.font='bold 16px sans-serif';
-  ctx.fillText('6 heroes · 18 skills · 30 foes · 12 arenas · 24 relics · 36 events · boss×3 phases',300,64);
+  ctx.fillText('6 heroes · 18 skills · 30 foes · 15 combos · 12 weathers · 24 relics · 36 events · boss×3',300,64);
   // turn order ribbon
   ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.fillText('TURN ORDER →',24,92);
   TB.turnOrder(state).slice(0,14).forEach((u,i)=>{
@@ -44,12 +44,13 @@ TB.drawHud = function(ctx, state){
     ctx.strokeStyle='#ff5147';ctx.strokeRect(px+16,446,348,74);
     ctx.fillStyle='#ffd23f';ctx.font='bold 19px sans-serif';
     ctx.fillText('🎯 '+state.forecast.lines[0],px+28,476);
-    ctx.fillStyle='#fff';ctx.font='15px sans-serif';ctx.fillText(state.forecast.lines[1],px+28,502);}
+    ctx.fillStyle='#fff';ctx.font='13px sans-serif';ctx.fillText(state.forecast.lines[1].slice(0,52),px+28,502);}
   ctx.fillStyle='#51d66b';ctx.fillRect(px+16,536,348,52);
   ctx.fillStyle='#0c2412';ctx.font='bold 22px sans-serif';ctx.textAlign='center';
   ctx.fillText('END TURN ⏭  (tide rises)',px+190,570);ctx.textAlign='left';
   ctx.fillStyle='#9fd8ff';ctx.font='14px sans-serif';
-  ctx.fillText('🏺 '+(state.relics&&state.relics.length?state.relics.map(i=>TB.RELICS[i][0]).join(' · '):'relic draft after each map')+' · ⚓ events · 🔔 boss×3',px+16,612);
+  const wth=TB.weatherFor?TB.weatherFor(state):null;
+  ctx.fillText((wth?wth.icon+' '+wth.name+' · ':'')+'🏺 '+(state.relics&&state.relics.length?state.relics.map(i=>TB.RELICS[i][0]).join(' · '):'relic draft')+' · 📜 '+(TB.orderFor?TB.orderFor(state).name:'order'),px+16,612);
   // log
   ctx.fillStyle='#0a1620';ctx.fillRect(24,640,1104,66);
   ctx.fillStyle='#cfe8ff';ctx.font='16px monospace';
@@ -78,6 +79,6 @@ TB.drawEndScreen = function(ctx, state){
   ctx.fillStyle='#fff';ctx.font='bold 26px sans-serif';
   ctx.fillText(state.phase==='mapclear'?'click / press Enter for the next arena':'press R to play again — new seed, new arena',576,520);
   ctx.font='bold 22px sans-serif';ctx.fillStyle='#9fd8ff';
-  ctx.fillText('6 heroes · 18 skills · 30 foes · 24 relics · 36 events · boss×3 phases · the sea always rises',576,566);
+  ctx.fillText('6 heroes · 30 foes · 15 combos · 12 weathers · 24 relics · boss×3 · the sea always rises',576,566);
   ctx.textAlign='left';
 };

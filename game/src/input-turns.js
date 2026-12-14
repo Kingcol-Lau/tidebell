@@ -10,6 +10,8 @@ TB.newGame = function(seed, mapIndex, keepHeroes){
   state.selected = heroes.find(h=>h.hp>0);
   TB.log(state,'🔔 '+arena.name+': defeat every foe before the sea takes the board.');
   if(TB.fireHarbourEvent)TB.fireHarbourEvent(state);
+  if(TB.announceWeather)TB.announceWeather(state);
+  if(TB.announceOrder)TB.announceOrder(state);
   TB.log(state,'Blue tiles = move range · red rings = targets · orange = floods next round.');
   return state;
 };
@@ -17,6 +19,7 @@ TB.endTurn = function(state){
   TB.enemyPhase(state);
   if(TB.checkEnd(state)!=='play') return;
   TB.raiseTide(state); state.round++;
+  if(TB.announceWeather)TB.announceWeather(state);
   for(const h of state.units.filter(u=>u.side==='hero')){h.acted=false;h.moved=false;h.vanished=false;h.taunting=false;
     h.cd=h.cd.map(c=>Math.max(0,c-1));}
   state.selected=state.units.find(u=>u.side==='hero'&&u.hp>0)||null;

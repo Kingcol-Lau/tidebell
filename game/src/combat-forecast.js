@@ -18,13 +18,15 @@ TB.forecast = function(state, attacker, defender, slot){
   const cover = TB.TERRAINS[dTile.terrain].def;
   const backstab = attacker.id==='rogue'&&defender.y<attacker.y ? 6 : 0;
   const flooded = TB.isFlooded(state,dTile) ? 2 : 0;
-  const dmg = Math.max(1, Math.round(attacker.atk*skill.power)+high+backstab+flooded-cover);
+  const combo = TB.comboFor?TB.comboFor(state,attacker):null;
+  const weather = TB.weatherFor?TB.weatherFor(state):null;
+  const dmg = Math.max(1, Math.round(attacker.atk*skill.power)+high+backstab+flooded-cover+(combo?combo.bonus:0)+(TB.weatherDmgMod?TB.weatherDmgMod(state,attacker):0));
   const vanishPenalty = defender.vanished ? 30 : 0;
-  const hit = Math.max(35, Math.min(100, 90 + high*2 - cover*4 - vanishPenalty - (TB.isFlooded(state,aTile)?15:0)));
+  const hit = Math.max(35, Math.min(100, 90 + high*2 - cover*4 - vanishPenalty - (TB.isFlooded(state,aTile)?15:0) + (TB.weatherHitMod?TB.weatherHitMod(state,attacker,defender):0)));
   return {dmg, hit, high, cover, backstab, flooded, skill,
     lines:[skill.name+': '+dmg+' dmg · '+hit+'% hit',
       (high?'▲ high ground +'+high+'  ':'')+(backstab?'🗡 backstab +'+backstab+'  ':'')+
-      (flooded?'🌊 flooded target +'+flooded+'  ':'')+(vanishPenalty?'👻 vanished -30%  ':'')+
+      (flooded?'🌊 flooded target +'+flooded+'  ':'')+(combo?'🤝 '+combo.name+' +'+combo.bonus+'  ':'')+(weather?weather.icon+' '+weather.name+'  ':'')+(vanishPenalty?'👻 vanished -30%  ':'')+
       (cover?'🛡 '+TB.TERRAINS[dTile.terrain].name+' cover -'+cover:'no cover')+
       (skill.effect?'  · '+skill.desc:'')]};
 };
