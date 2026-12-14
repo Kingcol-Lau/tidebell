@@ -8,13 +8,14 @@ Entry for the make.fun bounty: https://make.fun/bounty/best-turn-based-tactics-g
 
 **TIDEBELL: the sea takes one elevation band every round — fight uphill or
 drown. 6 heroes, 18 skills, 10 foe kinds × 3 tide ranks, 12 arenas,
-6 terrains, 5-map campaign ending at THE LAST BELL.**
+6 terrains, 24 relics, 36 harbour events, 5-map campaign ending at
+THE LAST BELL (boss in 3 phases).**
 
 Prepared 2026-12-14 for make.fun `best-turn-based-tactics-game-20261213-1600`
 ($100, 50 paid places, no entry fee on the bounty page, closes
 2026-12-14 16:00 UTC = 17:00 Europe/Rome). v2 (2026-12-14): class-silhouette sprites replace letter tokens,
 shockwave/splash effects, big damage floaters, differentiated skills,
-four distinct screenshot arenas. The next tactics round
+four distinct screenshot arenas. v3: cliff-face elevation rendering, bigger sprites, relic draft + harbour events + 3-phase boss systems. The next tactics round
 (`best-turn-based-tactics-game-20261214-1600`, opens 2026-12-14 16:00 UTC)
 charges a $0.50 entry fee and is skipped under the zero-spend rule.
 

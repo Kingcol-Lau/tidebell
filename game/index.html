@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>TIDEBELL — the sea takes one elevation band every round: fight uphill or drown. 6 heroes, 18 skills, 10 foe kinds ×3 tide ranks, 12 arenas, 6 terrains</title>
+<title>TIDEBELL — the sea takes one elevation band every round: fight uphill or drown. 6 heroes, 18 skills, 10 foe kinds ×3 tide ranks, 12 arenas, 24 relics, 36 events, boss x3 phases</title>
 <style>body{margin:0;background:#0a1620;display:flex;justify-content:center}
 canvas{width:min(100vw,153.3vh);height:auto;display:block}</style></head>
 <body>
 <h1 hidden>TIDEBELL: the sea takes one elevation band every round — fight uphill or drown.
-6 heroes, 18 skills, 10 foe kinds in 3 tide ranks, 12 arenas, 6 terrains, 5-map campaign.
+6 heroes, 18 skills, 10 foe kinds in 3 tide ranks, 12 arenas, 6 terrains, 24 relics, 36 harbour events, 5-map campaign, Last Bell boss in 3 phases.
 Grid, move ranges, attack ranges, turn order, enemy force, damage forecast, rising tide.</h1>
 <canvas id="game" width="1152" height="720"></canvas>
 <script src="src/config-arenas.js"></script>
@@ -18,6 +18,8 @@ Grid, move ranges, attack ranges, turn order, enemy force, damage forecast, risi
 <script src="src/render-board.js"></script>
 <script src="src/render-hud.js"></script>
 <script src="src/shots-poses.js"></script>
+<script src="src/relics-events.js"></script>
+<script src="src/boss-phases.js"></script>
 <script src="src/input-turns.js"></script>
 <script>TB.boot();</script>
 </body></html>

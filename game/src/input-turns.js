@@ -6,9 +6,10 @@ TB.newGame = function(seed, mapIndex, keepHeroes){
   heroes.forEach((h,i)=>{h.x=1+(i%3)*2;h.y=6+Math.floor(i/3);h.acted=false;h.moved=false;});
   const state = {seed,mapIndex,arenaName:arena.name,tiles:arena.tiles,tide:-1,round:1,score:keepHeroes?TB.state.score:0,
     units:[...heroes,...TB.spawnFoes(mapIndex,seed)],selected:null,skillSlot:0,forecast:null,
-    floaters:[],bursts:[],log:[],phase:'play'};
+    floaters:[],bursts:[],log:[],phase:'play',relics:keepHeroes?(TB.state.relics||[]):[]};
   state.selected = heroes.find(h=>h.hp>0);
   TB.log(state,'🔔 '+arena.name+': defeat every foe before the sea takes the board.');
+  if(TB.fireHarbourEvent)TB.fireHarbourEvent(state);
   TB.log(state,'Blue tiles = move range · red rings = targets · orange = floods next round.');
   return state;
 };

@@ -6,10 +6,17 @@ TB.drawBoard = function(ctx, state){
   const {x:ox,y:oy,tile} = TB.BOARD;
   for(const t of state.tiles){
     const px=ox+t.x*tile, py=oy+t.y*tile;
-    ctx.fillStyle = TB.TERRAINS[t.terrain].color; ctx.fillRect(px,py,tile,tile);
-    ctx.fillStyle = 'rgba(255,255,255,'+(t.elevation*0.07)+')'; ctx.fillRect(px,py,tile,tile);
+    const grd=ctx.createLinearGradient(px,py,px,py+tile);
+    grd.addColorStop(0,TB.TERRAINS[t.terrain].color);grd.addColorStop(1,'rgba(40,30,18,0.55)');
+    ctx.fillStyle=TB.TERRAINS[t.terrain].color;ctx.fillRect(px,py,tile,tile);
+    ctx.fillStyle=grd;ctx.globalAlpha=0.45;ctx.fillRect(px,py,tile,tile);ctx.globalAlpha=1;
+    ctx.fillStyle='rgba(255,255,255,'+(t.elevation*0.09)+')';ctx.fillRect(px,py,tile,tile);
+    // cliff face on the south edge: height you can SEE, not just a number
+    if(t.elevation>0){ctx.fillStyle='rgba(58,42,26,'+(0.35+t.elevation*0.13)+')';
+      ctx.fillRect(px,py+tile-4-t.elevation*3,tile,4+t.elevation*3);
+      ctx.fillStyle='rgba(255,240,200,0.5)';ctx.fillRect(px,py,tile,3);}
     if(TB.isFlooded(state,t)){ctx.fillStyle='rgba(24,90,160,0.72)';ctx.fillRect(px,py,tile,tile);
-      ctx.fillStyle='#bfe8ff';ctx.font='20px sans-serif';ctx.fillText('≈',px+6,py+22);ctx.fillText('≈',px+36,py+52);}
+      ctx.fillStyle='#bfe8ff';ctx.font='20px sans-serif';ctx.fillText('≈',px+6,py+22);ctx.fillText('≈',px+36,py+52);ctx.strokeStyle='rgba(220,245,255,0.85)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(px+16,py+38,9,3.4,6);ctx.stroke();ctx.beginPath();ctx.arc(px+44,py+18,8,3.4,6);ctx.stroke();}
     else if(TB.isWarning(state,t)){ctx.fillStyle='rgba(255,170,0,0.38)';ctx.fillRect(px,py,tile,tile);
       ctx.strokeStyle='#ff9500';ctx.lineWidth=3;ctx.strokeRect(px+2,py+2,tile-4,tile-4);}
     ctx.strokeStyle='rgba(30,25,15,0.35)';ctx.lineWidth=1;ctx.strokeRect(px,py,tile,tile);
@@ -63,7 +70,7 @@ TB.drawUnit = function(ctx, state, u){
   ctx.strokeStyle=state.selected===u?'#ffd23f':u.side==='hero'?'#ffffff':'#ff5147';
   ctx.lineWidth=state.selected===u?5:3;ctx.stroke();
   if(u.vanished) ctx.globalAlpha=0.55;
-  TB.drawSprite(ctx,u,c.cx,c.cy-4,1.12);
+  TB.drawSprite(ctx,u,c.cx,c.cy-6,1.3);
   ctx.globalAlpha=1;
   if(u.shield>0){ctx.beginPath();ctx.arc(c.cx,c.cy-2,31,0,7);
     ctx.strokeStyle='rgba(127,212,255,0.9)';ctx.lineWidth=3;ctx.stroke();
