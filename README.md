@@ -1,5 +1,11 @@
 # tidebell-tactics
 
+[![make.fun](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
+[![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/Kingcol-Lau/tidebell/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
+[![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/Kingcol-Lau/tidebell/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600)
+
+Entry for the make.fun bounty: https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600
+
 **TIDEBELL: the sea takes one elevation band every round — fight uphill or
 drown. 6 heroes, 18 skills, 10 foe kinds × 3 tide ranks, 12 arenas,
 6 terrains, 5-map campaign ending at THE LAST BELL.**
