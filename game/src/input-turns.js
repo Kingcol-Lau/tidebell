@@ -16,7 +16,7 @@ TB.endTurn = function(state){
   TB.enemyPhase(state);
   if(TB.checkEnd(state)!=='play') return;
   TB.raiseTide(state); state.round++;
-  for(const h of state.units.filter(u=>u.side==='hero')){h.acted=false;h.moved=false;
+  for(const h of state.units.filter(u=>u.side==='hero')){h.acted=false;h.moved=false;h.vanished=false;h.taunting=false;
     h.cd=h.cd.map(c=>Math.max(0,c-1));}
   state.selected=state.units.find(u=>u.side==='hero'&&u.hp>0)||null;
   TB.checkEnd(state);
@@ -28,8 +28,11 @@ TB.handleClick = function(state, mx, my){
   if(mx>764&&mx<1112&&my>536&&my<588){TB.endTurn(state);return;}
   if(mx>764&&mx<1112&&my>280&&my<420&&state.selected){
     const slot=Math.min(2,Math.floor((my-280)/44));
-    if(slot===2&&state.selected.cd[2]===0&&!state.selected.acted){
-      TB.useTideTrick(state,state.selected);state.selected.cd[2]=4;state.selected.acted=true;}
+    const sel2=state.selected, info=TB.skillInfo(sel2,slot);
+    if(slot===2&&sel2.cd[2]===0&&!sel2.acted){
+      TB.useTideTrick(state,sel2);sel2.cd[2]=4;sel2.acted=true;}
+    else if(slot===1&&info.effect&&info.effect.startsWith('instant')&&sel2.cd[1]===0&&!sel2.acted){
+      TB.useInstantSignature(state,sel2);sel2.cd[1]=info.cd;sel2.acted=true;TB.checkEnd(state);}
     else state.skillSlot=slot;
     return;}
   const gx=Math.floor((mx-TB.BOARD.x)/TB.BOARD.tile), gy=Math.floor((my-TB.BOARD.y)/TB.BOARD.tile);

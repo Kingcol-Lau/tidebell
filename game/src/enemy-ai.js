@@ -5,7 +5,7 @@ TB.enemyPhase = function(state){
     const heroes = state.units.filter(u=>u.side==='hero'&&u.hp>0);
     if(!heroes.length) break;
     heroes.sort((a,b)=>a.hp-b.hp);
-    const target = heroes[0];
+    const target = heroes.find(h=>h.taunting) || heroes[0]; // taunt wall pulls aggro
     if(TB.distance(foe,target) > foe.range){
       const options = TB.reachableTiles(state, foe);
       options.sort((a,b)=>{

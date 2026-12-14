@@ -19,7 +19,7 @@ TB.raiseTide = function(state){
   state.tide = Math.min(4, state.tide+1);
   for(const u of state.units.filter(u=>u.hp>0)){
     if(TB.isFlooded(state, TB.tileAt(state,u.x,u.y))){
-      u.hp -= TB.TIDE_DAMAGE; state.floaters.push({x:u.x,y:u.y,text:'🌊 -'+TB.TIDE_DAMAGE,color:'#7fd4ff'});
+      TB.dealDamage(state,u,TB.TIDE_DAMAGE,'🌊'); TB.splashBurst(state,u.x,u.y,'splash');
       TB.log(state, u.name+' is caught by the tide (-'+TB.TIDE_DAMAGE+')');}}
   TB.log(state, '🔔 The bell tolls — tide rises to band '+state.tide+'!');
 };

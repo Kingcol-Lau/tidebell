@@ -12,8 +12,9 @@ drown. 6 heroes, 18 skills, 10 foe kinds × 3 tide ranks, 12 arenas,
 
 Prepared 2026-12-14 for make.fun `best-turn-based-tactics-game-20261213-1600`
 ($100, 50 paid places, no entry fee on the bounty page, closes
-2026-12-14 16:00 UTC = 17:00 Europe/Rome). Not submitted yet — submission
-needs Kingcol's decision + wallet signature. The next tactics round
+2026-12-14 16:00 UTC = 17:00 Europe/Rome). v2 (2026-12-14): class-silhouette sprites replace letter tokens,
+shockwave/splash effects, big damage floaters, differentiated skills,
+four distinct screenshot arenas. The next tactics round
 (`best-turn-based-tactics-game-20261214-1600`, opens 2026-12-14 16:00 UTC)
 charges a $0.50 entry fee and is skipped under the zero-spend rule.
 
@@ -23,8 +24,9 @@ next band is painted orange a round ahead, so positioning is a countdown.
 Blue tiles show true move range (terrain + flood costs), red rings mark
 targets in range, and hovering a foe shows the full damage forecast —
 high ground, cover, backstab, flood bonus, hit chance and why it can miss.
-Turn-order ribbon, battle log, floating damage, splash signatures, tide
-tricks (push the sea back, sanctuary heal, party move), enemy AI that
+Turn-order ribbon, battle log, floating damage, 18 differentiated skills (taunt wall,
+hook rain, whirlpool pull, mend, vanish, charge-shove) and tide tricks
+(push the sea back, sanctuary heal, anchor throw), enemy AI that
 flees the flood and hunts your weakest hero, score wall at the end.
 
 ## Run it

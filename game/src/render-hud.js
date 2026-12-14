@@ -12,12 +12,11 @@ TB.drawHud = function(ctx, state){
   ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.fillText('TURN ORDER →',24,92);
   TB.turnOrder(state).slice(0,14).forEach((u,i)=>{
     const x=140+i*46;
-    ctx.fillStyle=u.color;ctx.strokeStyle=u.acted?'#555':'#fff';ctx.lineWidth=2;
-    ctx.beginPath();ctx.arc(x,86,18,0,7);ctx.fill();ctx.stroke();
-    ctx.fillStyle='#fff';ctx.font='bold 17px sans-serif';ctx.textAlign='center';
-    ctx.fillText(u.glyph,x,92);ctx.textAlign='left';});
+    ctx.fillStyle=u.side==='hero'?'#26465e':'#4a2020';ctx.strokeStyle=u.acted?'#555':'#fff';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(x,86,19,0,7);ctx.fill();ctx.stroke();
+    TB.drawSprite(ctx,u,x,88,0.52);});
   ctx.fillStyle='#ffd23f';ctx.font='bold 17px sans-serif';
-  ctx.fillText('Map '+(state.mapIndex+1)+'/5 '+state.arenaName+' · Round '+state.round+' · Score '+state.score,800,92);
+  ctx.font='bold 16px sans-serif';ctx.fillText('Map '+(state.mapIndex+1)+'/5 '+state.arenaName+' · R'+state.round+' · Score '+state.score,786,92);
   TB.drawBoard(ctx,state);
   // right panel
   const px=748;ctx.fillStyle='#1b3448';ctx.fillRect(px,118,380,512);
@@ -30,15 +29,15 @@ TB.drawHud = function(ctx, state){
     ctx.fillRect(px+16+i*70,186,62,22);ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';
     ctx.fillText('▲'+i,px+38+i*70,202);}
   const sel=state.selected;
-  if(sel){ctx.fillStyle=sel.color;ctx.beginPath();ctx.arc(px+42,258,28,0,7);ctx.fill();
-    ctx.strokeStyle='#fff';ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 28px sans-serif';
-    ctx.textAlign='center';ctx.fillText(sel.glyph,px+42,267);ctx.textAlign='left';
-    ctx.font='bold 24px sans-serif';ctx.fillText(sel.name,px+84,252);
+  if(sel){ctx.fillStyle='#26465e';ctx.beginPath();ctx.arc(px+42,258,30,0,7);ctx.fill();
+    ctx.strokeStyle='#ffd23f';ctx.lineWidth=3;ctx.stroke();
+    TB.drawSprite(ctx,sel,px+42,262,0.95);ctx.textAlign='left';
+    ctx.fillStyle='#fff';ctx.font='bold 24px sans-serif';ctx.fillText(sel.name,px+84,252);
     ctx.font='16px sans-serif';ctx.fillStyle='#cfe8ff';
     ctx.fillText('HP '+sel.hp+'/'+sel.maxHp+' · move '+sel.move+' · range '+sel.range+' · atk '+sel.atk,px+84,276);
     sel.skills.forEach((s,i)=>{const info=TB.skillInfo(sel,i),y=306+i*44;
       ctx.fillStyle=state.skillSlot===i?'#ffd23f':'#26465e';ctx.fillRect(px+16,y-26,348,38);
-      ctx.fillStyle=state.skillSlot===i?'#14100a':'#fff';ctx.font='bold 17px sans-serif';
+      ctx.fillStyle=state.skillSlot===i?'#14100a':'#fff';ctx.font='bold 15px sans-serif';
       ctx.fillText((i+1)+'. '+s+(sel.cd[i]>0?'  (cd '+sel.cd[i]+')':'')+' — '+info.desc,px+26,y);});
   }
   if(state.forecast){ctx.fillStyle='#3a1414';ctx.fillRect(px+16,446,348,74);
@@ -58,15 +57,27 @@ TB.drawHud = function(ctx, state){
   if(state.phase!=='play') TB.drawEndScreen(ctx,state);
 };
 TB.drawEndScreen = function(ctx, state){
-  ctx.fillStyle='rgba(8,16,24,0.88)';ctx.fillRect(0,0,1152,720);
+  ctx.fillStyle='rgba(8,16,24,0.78)';ctx.fillRect(0,0,1152,720);
   ctx.textAlign='center';
-  ctx.fillStyle='#ffd23f';ctx.font='bold 64px Georgia,serif';
-  ctx.fillText(state.phase==='victory'?'🔔 THE BELL IS SILENT':state.phase==='defeat'?'🌊 THE SEA KEEPS YOU':'⚔ MAP CLEAR',576,220);
-  ctx.fillStyle='#fff';ctx.font='bold 30px sans-serif';
-  const alive=state.units.filter(u=>u.side==='hero'&&u.hp>0).length;
-  ctx.fillText('Score '+state.score+' · heroes standing '+alive+'/6 · rounds '+state.round+' · tide band '+state.tide,576,290);
-  ctx.font='22px sans-serif';ctx.fillStyle='#9fd8ff';
-  ctx.fillText(state.phase==='mapclear'?'click / press Enter for the next arena':'press R to play again — new seed, new arena',576,350);
-  ctx.fillText('6 heroes · 18 skills · 30 foe stat blocks · 12 arenas · the sea always rises',576,400);
+  ctx.fillStyle='#ffd23f';ctx.font='bold 62px Georgia,serif';
+  ctx.fillText(state.phase==='victory'?'🔔 THE BELL IS SILENT':state.phase==='defeat'?'🌊 THE SEA KEEPS YOU':'⚔ MAP CLEAR',576,170);
+  const alive=state.units.filter(u=>u.side==='hero'&&u.hp>0);
+  const stats=[['SCORE',state.score],['HEROES STANDING',alive.length+'/6'],
+    ['ROUNDS',state.round],['TIDE BAND','▲'+state.tide],['MAPS CLEARED',state.mapIndex+(state.phase==='victory'?1:0)+'/5']];
+  stats.forEach((st,i)=>{const x=176+i*160;
+    ctx.fillStyle='rgba(27,52,72,0.95)';ctx.fillRect(x,210,144,104);
+    ctx.strokeStyle='#ffd23f';ctx.lineWidth=2;ctx.strokeRect(x,210,144,104);
+    ctx.fillStyle='#9fd8ff';ctx.font='bold 15px sans-serif';ctx.fillText(st[0],x+72,242);
+    ctx.fillStyle='#fff';ctx.font='900 40px sans-serif';ctx.fillText(''+st[1],x+72,292);});
+  state.units.filter(u=>u.side==='hero').forEach((h,i)=>{
+    const x=326+i*100; if(h.hp<=0)ctx.globalAlpha=0.35;
+    TB.drawSprite(ctx,h,x,392,1.35);ctx.globalAlpha=1;
+    ctx.fillStyle=h.hp>0?'#fff':'#ff5147';ctx.font='bold 15px sans-serif';
+    ctx.fillText(h.name.replace('Tide ','').replace('Bell ','').replace('Reef ','').replace('Pier ',''),x,446);
+    ctx.fillStyle=h.hp>0?'#aef2c0':'#ff5147';ctx.fillText(h.hp>0?h.hp+' HP':'☠',x,466);});
+  ctx.fillStyle='#fff';ctx.font='bold 26px sans-serif';
+  ctx.fillText(state.phase==='mapclear'?'click / press Enter for the next arena':'press R to play again — new seed, new arena',576,520);
+  ctx.font='bold 22px sans-serif';ctx.fillStyle='#9fd8ff';
+  ctx.fillText('6 heroes · 18 real skills · 30 foe stat blocks · 12 arenas · the sea always rises',576,566);
   ctx.textAlign='left';
 };
