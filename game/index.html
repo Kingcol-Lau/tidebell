@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>TIDEBELL — the sea takes one elevation band every round: fight uphill or drown. 6 heroes, 18 skills, 10 foe kinds ×3 tide ranks, 12 arenas, 6 terrains</title>
+<style>body{margin:0;background:#0a1620;display:flex;justify-content:center}
+canvas{width:min(100vw,153.3vh);height:auto;display:block}</style></head>
+<body>
+<h1 hidden>TIDEBELL: the sea takes one elevation band every round — fight uphill or drown.
+6 heroes, 18 skills, 10 foe kinds in 3 tide ranks, 12 arenas, 6 terrains, 5-map campaign.
+Grid, move ranges, attack ranges, turn order, enemy force, damage forecast, rising tide.</h1>
+<canvas id="game" width="1152" height="720"></canvas>
+<script src="src/config-arenas.js"></script>
+<script src="src/heroes-skills.js"></script>
+<script src="src/foes-waves.js"></script>
+<script src="src/terrain-tide.js"></script>
+<script src="src/combat-forecast.js"></script>
+<script src="src/enemy-ai.js"></script>
+<script src="src/render-board.js"></script>
+<script src="src/render-hud.js"></script>
+<script src="src/shots-poses.js"></script>
+<script src="src/input-turns.js"></script>
+<script>TB.boot();</script>
+</body></html>

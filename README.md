@@ -1,0 +1,34 @@
+# tidebell-tactics
+
+**TIDEBELL: the sea takes one elevation band every round — fight uphill or
+drown. 6 heroes, 18 skills, 10 foe kinds × 3 tide ranks, 12 arenas,
+6 terrains, 5-map campaign ending at THE LAST BELL.**
+
+Prepared 2026-12-14 for make.fun `best-turn-based-tactics-game-20261213-1600`
+($100, 50 paid places, no entry fee on the bounty page, closes
+2026-12-14 16:00 UTC = 17:00 Europe/Rome). Not submitted yet — submission
+needs Kingcol's decision + wallet signature. The next tactics round
+(`best-turn-based-tactics-game-20261214-1600`, opens 2026-12-14 16:00 UTC)
+charges a $0.50 entry fee and is skipped under the zero-spend rule.
+
+Every tile has an elevation (▲0–▲4). Each round the tide rises one band:
+flooded tiles drown whoever stands there (-6 HP, slow movement), and the
+next band is painted orange a round ahead, so positioning is a countdown.
+Blue tiles show true move range (terrain + flood costs), red rings mark
+targets in range, and hovering a foe shows the full damage forecast —
+high ground, cover, backstab, flood bonus, hit chance and why it can miss.
+Turn-order ribbon, battle log, floating damage, splash signatures, tide
+tricks (push the sea back, sanctuary heal, party move), enemy AI that
+flees the flood and hunts your weakest hero, score wall at the end.
+
+## Run it
+
+```sh
+node serve.ts   # then open http://localhost:8080
+# or just open game/index.html in a browser
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts   # writes out/dossier.json
+```
+
+Mouse + keys 1/2/3, Space ends turn, `?seed=N` reproducible arena,
+`?shot=cover|skill|tide|victory` screenshot poses. Zero network, zero build.
+MIT license. Screenshots are real headless-Chrome renders (`shots.json`).
